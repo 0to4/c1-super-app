@@ -55,4 +55,3 @@ openapi.json             backend ရဲ့ contract — AI ကို ဒါ ပ�
 ## Live URL
 
 _ဒီမှာ ကိုယ့် Vercel URL ထည့်ပါ။_
-x
