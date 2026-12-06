@@ -1,4 +1,5 @@
 [
   { "folder": "example", "name": "Example", "icon": "👋", "color": "#5b6673" },
-  { "folder": "hein", "name": "Hein", "icon": "👋", "color": "#0099ff" }
+  { "folder": "hein", "name": "Hein", "icon": "👋", "color": "#0099ff" },
+  { "folder": "ayethant", "name": "AYE", "icon": "❤️", "color": "#0099ff" }
 ]
