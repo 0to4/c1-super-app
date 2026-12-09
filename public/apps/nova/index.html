@@ -1,24 +1,239 @@
-<!doctype html>
-<html lang="my">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Example</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Schedule</title>
+<style>
+  :root {
+    --paper: #f2f5f9;
+    --card: #ffffff;
+    --ink: #14213d;
+    --muted: #66728a;
+    --line: #d5dce8;
+    --teal: #0e6e7e;
+    --now: #ffd166;
+    --done: #8a96ab;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+    padding: 16px;
+    line-height: 1.4;
+  }
+  main { max-width: 520px; margin: 0 auto; }
+  .home { color: var(--teal); text-decoration: none; font-size: .95rem; }
+  .home:hover { text-decoration: underline; }
+  h1 { font-size: 1.8rem; margin: 14px 0 2px; }
+  .date { color: var(--muted); margin-bottom: 14px; }
+
+  .progress { margin-bottom: 16px; }
+  .progress-text { font-size: .9rem; color: var(--muted); margin-bottom: 6px; }
+  .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .25s; }
+
+  form {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    background: var(--card); padding: 12px; border-radius: 14px;
+    border: 1px solid var(--line); margin-bottom: 20px;
+  }
+  form input {
+    font: inherit; padding: 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  }
+  #time { width: 120px; }
+  #title { flex: 1; min-width: 150px; }
+  form button {
+    font: inherit; font-weight: 700; padding: 10px 18px; border: 0;
+    border-radius: 10px; background: var(--teal); color: #fff; cursor: pointer;
+  }
+  input:focus-visible, button:focus-visible { outline: 3px solid var(--now); outline-offset: 2px; }
+
+  ul { list-style: none; padding: 0; position: relative; }
+  ul::before {
+    content: ""; position: absolute; left: 62px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--line);
+  }
+  li {
+    display: grid; grid-template-columns: 50px 1fr auto; gap: 0 22px;
+    align-items: center; padding: 6px 0; position: relative;
+  }
+  li::before {
+    content: ""; position: absolute; left: 57px; top: 50%;
+    width: 12px; height: 12px; margin-top: -6px;
+    border-radius: 50%; background: var(--paper); border: 2px solid var(--teal);
+  }
+  li.current::before { background: var(--now); border-color: var(--ink); }
+  li.done::before { background: var(--done); border-color: var(--done); }
+  .t { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
+  .task {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 12px; margin-left: 4px;
+  }
+  li.current .task { background: var(--now); border-color: var(--ink); }
+  li.done .task span { text-decoration: line-through; color: var(--done); }
+  li.done .t { color: var(--done); }
+  .task input { width: 20px; height: 20px; accent-color: var(--teal); flex: none; }
+  .task span { flex: 1; word-break: break-word; }
+  .tag { font-size: .75rem; font-weight: 700; background: var(--ink); color: #fff; padding: 2px 8px; border-radius: 99px; }
+  .del {
+    background: none; border: 0; color: var(--muted); font-size: 1.3rem;
+    cursor: pointer; padding: 4px 8px; border-radius: 8px;
+  }
+  .del:hover { color: #b3261e; }
+
+  .empty { text-align: center; color: var(--muted); padding: 28px 0; }
+  .empty::before { display: none; }
+  .footer { margin-top: 18px; text-align: center; }
+  .footer button {
+    background: none; border: 0; color: var(--muted); font: inherit;
+    font-size: .9rem; text-decoration: underline; cursor: pointer;
+  }
+  @media (max-width: 420px) {
+    li { grid-template-columns: 44px 1fr auto; gap: 0 18px; }
+    ul::before { left: 54px; }
+    li::before { left: 49px; }
+  }
+</style>
 </head>
 <body>
-  <a class="back" href="../../">← Home</a>
+<main>
+  <a class="home" href="/">&larr; Home</a>
+  <h1>Daily Schedule</h1>
+  <p class="date" id="date"></p>
 
-  <h1>Example</h1>
-  <p>Mini app တစ်ခုရဲ့ ပုံစံ။ ဒီ folder ကို copy ကူးပြီး နာမည်ပြောင်းပါ။</p>
+  <div class="progress">
+    <div class="progress-text" id="ptext">0 of 0 done</div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
 
-  <button id="tap">နှိပ်ပါ</button>
-  <p>နှိပ်ပြီး: <strong id="count">0</strong> ခါ</p>
+  <form id="form">
+    <input type="time" id="time" required aria-label="Start time">
+    <input type="text" id="title" required maxlength="60" placeholder="What are you doing?" aria-label="Task name">
+    <button type="submit">Add</button>
+  </form>
 
-  <h2>Backend ကို ခေါ်ကြည့်</h2>
-  <input id="name" placeholder="နာမည်" maxlength="40">
-  <button id="ask">/api/hello</button>
-  <p id="reply"></p>
+  <ul id="list"></ul>
+
+  <div class="footer"><button id="clear">Clear all tasks</button></div>
+</main>
+
+<script>
+  const KEY = "dailySchedule.v1";
+  const pad = n => String(n).padStart(2, "0");
+  const todayStr = () => {
+    const d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  };
+  const nowHM = () => {
+    const d = new Date();
+    return pad(d.getHours()) + ":" + pad(d.getMinutes());
+  };
+
+  let state = { date: todayStr(), tasks: [] };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved && Array.isArray(saved.tasks)) state = saved;
+  } catch (e) { /* nothing saved yet */ }
+
+  // New day: keep the plan, uncheck everything
+  if (state.date !== todayStr()) {
+    state.tasks.forEach(t => t.done = false);
+    state.date = todayStr();
+  }
+
+  const $ = id => document.getElementById(id);
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  function render() {
+    const tasks = state.tasks.slice().sort((a, b) => a.time.localeCompare(b.time));
+    const list = $("list");
+    list.innerHTML = "";
+
+    // current = the latest task whose start time has already passed
+    const now = nowHM();
+    let currentId = null;
+    tasks.forEach(t => { if (t.time <= now) currentId = t.id; });
+
+    if (tasks.length === 0) {
+      const li = document.createElement("li");
+      li.className = "empty";
+      li.style.display = "block";
+      li.textContent = "No tasks yet. Pick a time above and add your first one.";
+      list.appendChild(li);
+    }
+
+    tasks.forEach(t => {
+      const li = document.createElement("li");
+      if (t.done) li.classList.add("done");
+      if (t.id === currentId && !t.done) li.classList.add("current");
+
+      const time = document.createElement("div");
+      time.className = "t";
+      time.textContent = t.time;
+
+      const box = document.createElement("label");
+      box.className = "task";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = t.done;
+      cb.addEventListener("change", () => { t.done = cb.checked; save(); render(); });
+      const text = document.createElement("span");
+      text.textContent = t.title;
+      box.append(cb, text);
+      if (t.id === currentId && !t.done) {
+        const tag = document.createElement("em");
+        tag.className = "tag";
+        tag.style.fontStyle = "normal";
+        tag.textContent = "Now";
+        box.appendChild(tag);
+      }
+
+      const del = document.createElement("button");
+      del.className = "del";
+      del.setAttribute("aria-label", "Delete " + t.title);
+      del.textContent = "\u00d7";
+      del.addEventListener("click", () => {
+        state.tasks = state.tasks.filter(x => x.id !== t.id);
+        save(); render();
+      });
+
+      li.append(time, box, del);
+      list.appendChild(li);
+    });
+
+    const done = tasks.filter(t => t.done).length;
+    $("ptext").textContent = done + " of " + tasks.length + " done";
+    $("pbar").style.width = tasks.length ? (done / tasks.length * 100) + "%" : "0";
+  }
+
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const title = $("title").value.trim();
+    const time = $("time").value;
+    if (!title || !time) return;
+    state.tasks.push({ id: Date.now() + Math.random(), time, title, done: false });
+    $("title").value = "";
+    $("title").focus();
+    save(); render();
+  });
+
+  $("clear").addEventListener("click", () => {
+    if (state.tasks.length && confirm("Delete all tasks?")) {
+      state.tasks = [];
+      save(); render();
+    }
+  });
+
+  $("date").textContent = new Date().toLocaleDateString(undefined, {
+    weekday: "long", month: "long", day: "numeric"
+  });
+
+  render();
+  setInterval(render, 60000); // keep the "Now" highlight current
+</script>
 </body>
 </html>
