@@ -4,5 +4,6 @@
   { "folder": "ayethant", "name": "AYE", "icon": "❤️", "color": "#0099ff" },
   { "folder": "Atom", "name": "Atom", "icon": "👋", "color": "#1a237e" },
   { "folder": "soe", "name": "SOe", "icon": "👋", "color": "#1a237e" },
-  { "folder": "moe", "name": "Moe Pwint Su Aung", "icon": "👋", "color": "#000000" }
+  { "folder": "moe", "name": "Moe Pwint Su Aung", "icon": "👋", "color": "#000000" },
+  { "folder": "mkk", "name": "Min Kaung Khant", "icon": "🌸", "color": "#0e6e7e" }
 ]
