@@ -8,5 +8,6 @@
   { "folder": "nova", "name": "Nova", "icon": "🗓️", "color": "#0e6e7e" },
   { "folder": "nadi", "name": "nadi", "icon": "🎶", "color": "#000000" },
   { "folder": "hlyan", "name": "Hlyan Paing Aung", "icon": "❤️", "color": "#000000" },
-  { "folder": "aungmyathein", "name": "Aung Myat Hein", "icon": "👋", "color": "#0e6e7e" }
+  { "folder": "aungmyathein", "name": "Aung Myat Hein", "icon": "👋", "color": "#0e6e7e" },
+  { "folder": "mkk", "name": "Min Kaung Khant", "icon": "🌸", "color": "#0e6e7e" }
 ]
