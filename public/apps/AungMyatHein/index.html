@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aung Myat Hein</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .back {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      text-decoration: none;
+      color: #0284c7;
+      font-weight: 600;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 400px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+    }
+    p {
+      color: #475569;
+      line-height: 1.5;
+      margin: 0 0 20px;
+    }
+    button {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0369a1;
+    }
+    #msg {
+      margin-top: 14px;
+      margin-bottom: 0;
+      color: #0284c7;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../">← Home</a>
+
+  <div class="card">
+    <h1>Hi, I'm Aung Myat Hein 👋</h1>
+    <p>You can call me <strong>Aron</strong>. I'm a 15-year-old A-Level student from Yangon — nice to meet everyone!</p>
+    <button id="helloBtn">Say Hi</button>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    let count = 0;
+    document.getElementById("helloBtn").addEventListener("click", () => {
+      count++;
+      document.getElementById("msg").textContent = `Thanks for saying hi! (${count})`;
+    });
+  </script>
+</body>
+</html>
