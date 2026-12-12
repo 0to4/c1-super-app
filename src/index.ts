@@ -1,5 +1,5 @@
-// Backend for the super app. Vercel runs this file as a function; every route is under /api.
-// The browser files live in public/ and are served by Vercel's CDN, not by this file.
+// Backend for the super app. Every route is under /api.
+// src/server.ts serves this API and the browser files in public/ on Railway.
 //
 // Every route is described in OpenAPI. The contract is published at:
 //   /api/openapi.json   — give this to your AI agent before asking it to call the API

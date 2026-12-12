@@ -5,7 +5,7 @@ Rules for any AI coding agent working in this repo.
 ## What this is
 
 A launcher (`public/index.html`) that opens mini apps in `public/apps/<folder>/`, plus a
-Hono backend in `src/index.ts` served under `/api`. Deployed to Vercel as one project.
+Hono backend in `src/index.ts` served under `/api`. Deployed to Railway as one Node service.
 
 ## Rules
 

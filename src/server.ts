@@ -1,5 +1,4 @@
-// Local only: `npm run dev`. Serves public/ and the /api routes on one port, like Vercel does.
-// Vercel never runs this file — it uses src/index.ts directly.
+// Node entrypoint for local development and Railway. Serves public/ and /api together.
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
@@ -11,6 +10,6 @@ const app = new Hono();
 app.route('/', api);
 app.use('/*', serveStatic({ root: './public' }));
 
-serve({ fetch: app.fetch, port }, () => {
+serve({ fetch: app.fetch, port, hostname: '0.0.0.0' }, () => {
   console.log(`Super app: http://localhost:${port}`);
 });

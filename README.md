@@ -23,14 +23,22 @@ openapi.json             backend ရဲ့ contract — AI ကို ဒါ ပ�
    ```
    git clone https://github.com/<ကိုယ့်-username>/super-app.git
    cd super-app
-   npm install
-   npm run dev
+   pnpm install
+   pnpm dev
    ```
 
    `http://localhost:3000` ဖွင့် → launcher ပေါ်ရမယ်။ ရပ်ရင် `Ctrl+C`။
 4. `public/index.html` ထဲက `Your Name` ကို ကိုယ့်နာမည် ပြောင်း → commit → push
-5. **vercel.com** → **Add New → Project** → `super-app` ကို import → **Deploy** (setting ဘာမှ မပြောင်းနဲ့)
+5. **railway.com** → **New Project → Deploy from GitHub repo** → `super-app` ရွေးပါ။ Build command: `pnpm build` · Start command: `pnpm start`။ Deploy ပြီး **Settings → Networking → Generate Domain** နှိပ်ပါ။
 6. ဖုန်းမှာ live URL ဖွင့် → Share → **Add to Home Screen**
+
+ဒီ repo ကို Railway CLI နဲ့ deploy လုပ်ထားတယ်။ နောက်တစ်ခါ deploy လုပ်ရန်:
+
+```bash
+railway up --service super-app
+```
+
+CLI upload နဲ့ deploy လုပ်ထားတာမို့ `git push` တစ်ခုတည်းနဲ့ auto-deploy မဖြစ်သေးပါ။ Auto-deploy လိုရင် Railway service မှာ GitHub repo ချိတ်ပါ။
 
 ## Mini app အသစ်တိုင်း
 
@@ -43,15 +51,15 @@ openapi.json             backend ရဲ့ contract — AI ကို ဒါ ပ�
 
    ⚠ ကြောင်း တစ်ခုနဲ့ တစ်ခုကြား comma `,` မမေ့နဲ့။ နောက်ဆုံးကြောင်းမှာ comma မထည့်နဲ့။
 3. `localStorage` key တိုင်း folder နာမည်နဲ့ စ — `sip.amount`၊ `todo.items`။ Mini app အားလုံး storage တစ်ခုတည်း မျှသုံးတာမို့ တစ်ခုက တစ်ခုကို မဖျက်မိအောင်
-4. Commit: `sip: first version` → push → Vercel က အလိုအလျောက် deploy → launcher မှာ icon အသစ် ပေါ်
+4. Commit: `sip: first version` → push → Railway က အလိုအလျောက် deploy (GitHub repo ချိတ်ထားရင်) → launcher မှာ icon အသစ် ပေါ်
 
 ## Backend (API)
 
 - Route တွေ အကုန် **`openapi.json`** ထဲမှာ ရေးထားတယ်။ Browser မှာ **`/api/docs`** ဖွင့်ရင် နှိပ်ပြီး စမ်းလို့ရတယ်။
 - AI ကို API ခေါ်ခိုင်းရင် **`openapi.json` ကို အရင် ဖတ်ခိုင်း**ပါ။ မဖတ်ခိုင်းရင် AI က မရှိတဲ့ route ကို မှန်းရေးတတ်တယ်။
 - Mini app ကနေ ခေါ်ပုံ — `fetch('/api/hello?name=Hein')`။ Website တစ်ခုတည်းမို့ `/api` နဲ့ စရုံပဲ။
-- **Secret key ကို `public/` ထဲ ဘယ်တော့မှ မထည့်ရ။** `public/` ထဲက ဟာ အကုန် public။ Key တွေက `src/` (server) ထဲမှာပဲ — `.env` (laptop) နဲ့ Vercel → Settings → Environment Variables။
+- **Secret key ကို `public/` ထဲ ဘယ်တော့မှ မထည့်ရ။** `public/` ထဲက ဟာ အကုန် public။ Key တွေက `src/` (server) ထဲမှာပဲ — `.env` (laptop) နဲ့ Railway service → Variables။
 
 ## Live URL
 
-_ဒီမှာ ကိုယ့် Vercel URL ထည့်ပါ။_
+https://super-app-production.up.railway.app
