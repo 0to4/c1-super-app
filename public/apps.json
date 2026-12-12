@@ -1,7 +1,12 @@
 [
   { "folder": "example", "name": "Example", "icon": "👋", "color": "#5b6673" },
-  { "folder": "hein", "name": "Hein", "icon": "👋", "color": "#0099ff" },
+  { "folder": "hein", "name": "Hein", "icon": "👋", "color": "#0099ff" }, 
   { "folder": "ayethant", "name": "AYE", "icon": "❤️", "color": "#0099ff" },
   { "folder": "Atom", "name": "Atom", "icon": "👋", "color": "#1a237e" }
   { "folder": "nadi", "name": "nadi", "icon": "🎶", "color": "#000000" }
+  { "folder": "Atom", "name": "Atom", "icon": "👋", "color": "#1a237e" },
+  { "folder": "moe", "name": "Moe Pwint Su Aung", "icon": "👋", "color": "#000000" },
+  { "folder": "hlyan", "name": "Hlyan Paing Aung", "icon": "❤️", "color": "#000000" },
+  { "folder": "soe", "name": "Soe", "icon": "👋", "color": "#1a237e" },
+  { "folder": "aungmyathein", "name": "Aung Myat Hein", "icon": "👋", "color": "#0e6e7e" }
 ]
