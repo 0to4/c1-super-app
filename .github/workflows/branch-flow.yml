@@ -1,0 +1,29 @@
+name: Branch flow
+
+on:
+  pull_request_target:
+    branches: [dev, main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+jobs:
+  branch-flow:
+    name: branch-flow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate source and target branches
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          HEAD: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          if [[ "$BASE" == "main" && "$HEAD" == "dev" && "$HEAD_REPO" == "$BASE_REPO" ]]; then
+            echo "Allowed: dev -> main"
+          elif [[ "$BASE" == "dev" && "$HEAD" != "main" && "$HEAD" != "dev" ]]; then
+            echo "Allowed: feature branch -> dev"
+          else
+            echo "::error::Open feature PRs against dev. Only this repository's dev branch may target main."
+            exit 1
+          fi

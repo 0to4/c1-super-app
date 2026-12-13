@@ -1,11 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="my">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hein Soe</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111510">
+  <title>Hein — ငွေစုရည်မှန်းချက်တွက်စက်</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-    My name is Hein Soe
+  <main>
+    <header>
+      <p class="brand">Hein</p>
+      <h1>ငွေစုရည်မှန်းချက်<br>တွက်စက်</h1>
+      <p class="intro">ရည်မှန်းချက်ငွေ ပြည့်ဖို့ နောက်ထပ် လဘယ်နှလ စုရမလဲ တွက်ကြည့်ပါ။</p>
+      <p class="note">အတိုး မထည့်တွက်ပါ။ သင့်အချက်အလက်တွေကို ဒီ browser ထဲမှာပဲ သိမ်းထားပါတယ်။</p>
+    </header>
+    <div class="calculator">
+      <form id="calculator" novalidate>
+        <div class="field">
+          <label for="goal">ရည်မှန်းချက်ငွေ</label>
+          <input id="goal" name="goal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="goal-error">
+          <p class="error" id="goal-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="current">လက်ရှိစုငွေ</label>
+          <input id="current" name="current" type="text" inputmode="decimal" autocomplete="off" aria-describedby="current-error">
+          <p class="error" id="current-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="monthly">လစဉ်စုငွေ</label>
+          <input id="monthly" name="monthly" type="text" inputmode="decimal" autocomplete="off" aria-describedby="monthly-error">
+          <p class="error" id="monthly-error" hidden></p>
+        </div>
+        <button type="submit">တွက်ရန်</button>
+        <p id="storage-note" class="note" hidden>ဒီ browser မှာ input တွေ သိမ်းမရပါ။ တွက်ချက်ခြင်းကို ဆက်သုံးနိုင်ပါတယ်။</p>
+      </form>
+      <section class="result" aria-labelledby="result-heading" aria-live="polite" aria-atomic="true">
+        <h2 id="result-heading">လိုအပ်တဲ့အချိန်</h2>
+        <p id="result">မတွက်ရသေးပါ</p>
+      </section>
+    </div>
+  </main>
 </body>
 </html>
