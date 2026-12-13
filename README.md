@@ -40,6 +40,11 @@ railway up --service super-app
 
 CLI upload နဲ့ deploy လုပ်ထားတာမို့ `git push` တစ်ခုတည်းနဲ့ auto-deploy မဖြစ်သေးပါ။ Auto-deploy လိုရင် Railway service မှာ GitHub repo ချိတ်ပါ။
 
+## Git branch flow
+
+- Feature branch ကနေ `dev` ကို PR ဖွင့်ပါ။
+- Release အတွက် `dev` ကနေ `main` ကို PR ဖွင့်ပါ။
+- `main` နဲ့ `dev` ကို direct push မလုပ်ရပါ။ PR ရဲ့ `branch-flow` check အောင်မှ merge လုပ်လို့ရမယ်။ `main` မှာ approving review တစ်ခုလည်း လိုတယ်။
 ## Mini app အသစ်တိုင်း
 
 1. `public/apps/example/` ကို copy ကူး → `public/apps/<နာမည်>/` (စာလုံးသေး၊ space မပါ — `sip`, `todo`)
